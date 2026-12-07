@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="spiritual-text">Admin Dashboard - {{ temple_name }}</h2>
+    
+    <!-- 7-Day Crowd Predictions -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>7-Day Crowd Predictions</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                {% for day in predictions %}
+                <div class="col-md-3 mb-3">
+                    <div class="card {% if day['prediction']['estimated_footfall'] < 10000 %}bg-success text-white
+                                    {% elif day['prediction']['estimated_footfall'] < 25000 %}bg-warning
+                                    {% else %}bg-danger text-white{% endif %}">
+                        <div class="card-body text-center">
+                            <h6>{{ day['date'].strftime('%a, %b %d') }}</h6>
+                            <h4>{{ day['prediction']['estimated_footfall']|int }} devotees</h4>
+                            <small>
+                                Level: {{ day['prediction']['crowd_level'] }}
+                            </small>
+                            <br>
+                            <small class="d-block mt-1">
+                                {{ day['prediction']['recommendation'] }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Card -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Statistics</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card bg-light mb-3">
+                        <div class="card-body text-center">
+                            <h3>{{ total_bookings }}</h3>
+                            <p class="text-muted">Total Bookings</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-light mb-3">
+                        <div class="card-body text-center">
+                            <h3>{{ total_visitors }}</h3>
+                            <p class="text-muted">Total Visitors</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Bookings with Visitor Info -->
+    <div class="card">
+        <div class="card-header">
+            <h5>Recent Bookings with Visitor Details</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Booking Time</th>
+                            <th>Date</th>
+                            <th>Time Slot</th>
+                            <th>Temple</th>
+                            <th>Visitor Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in recent_bookings %}
+                        <tr>
+                            <td>{{ booking[0] }}</td>
+                            <td>{{ booking[1] }}</td>
+                            <td>{{ booking[2] }}</td>
+                            <td>{{ booking[3] }}</td>
+                            <td>{{ booking[4] }}</td>
+                            <td>{{ booking[5] or 'Not provided' }}</td>
+                            <td>{{ booking[6] or 'Not provided' }}</td>
+                            <td>{{ booking[7] or 'Not provided' }}</td>
+                            <td>{{ booking[8] or 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
